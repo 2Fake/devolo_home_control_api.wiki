@@ -12,15 +12,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(mes
 user = "username"
 password = "password"
 
-mydevolo = Mydevolo.get_instance()
+mydevolo = Mydevolo()
 mydevolo.user = user
 mydevolo.password = password
 
 gateway_id = mydevolo.gateway_ids[0]
 
-mprm = MprmRest(gateway_id)
-device_uid = mprm.get_device_uid_from_name("Light")
-metering_plug = mprm.devices.get(device_uid)
-switch = metering_plug.get_property("binary_switch")[0]
-mprm.set_binary_switch(switch, True)
+devices = HomeControl(gateway_id=gateway_id)
+
+metering_plug = devices.devices.get(devices.device_names.get("Light")).get_property("binary_switch")[0]
+metering_plug.set_binary_switch(state=False)
 ```
