@@ -14,6 +14,7 @@ gateway_id = mydevolo.get_gateway_ids()[0]
 
 homecontrol = HomeControl(gateway_id=gateway_id)
 ```
+Of course you do not need to limit your calls to the first gateway but can create a HomeControl instance for every gateway found.
 
 ## Disconnecting
 There is an open websocket connection that continues running in an own thread. It needs to be closed as soon as you are not interested in updates anymore.
