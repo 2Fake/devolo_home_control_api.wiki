@@ -1,25 +1,29 @@
-## Turning on/off a metering plug
-To switch a metering plug, you need to get a Mydevolo instance. We assume, that one gateway is attached to the used account. Then you need to find the device UID of the metering plug you want to switch - in this snippet called "Light". Finally we need to find the property "binary_switch". Since the devolo Metering Plugs only have one switch, we can directly access the first list object. Now that we have all information, we can set the binary switch to either True (turn on) or False (turn off). 
+The following snippets assume, that you already created a working instance of HomeControl and an instance of Mydevolo. Please see the page about connecting to the backend for further information.
+
+## Get state of a metering plug
+First you need to find the device UID of the metering plug you want to switch - in this snippet called "Light". Then you need to find the property "binary_switch". Since the devolo Metering Plugs only have one switch, you can directly access the first list object and access the state.
 ```python
-import logging
+metering_plug = homecontrol.devices.get(devices.device_names.get("Light"))
+binary_switch = metering_plug.get_property("binary_switch")[0]
+print(binary_switch.state)
+```
 
-from devolo_home_control_api.mprm_websocket import MprmWebsocket
-from devolo_home_control_api.mprm_rest import MprmRest
-from devolo_home_control_api.mydevolo import Mydevolo
+## Turning on/off a metering plug
+Let's assume you want to switch the same metering plug as in the last chapter. So finding it needs basically the same steps. You can set the binary switch to either True (turn on) or False (turn off). 
+```python
+metering_plug = homecontrol.devices.get(devices.device_names.get("Light"))
+binary_switch = metering_plug.get_property("binary_switch")[0]
+binary_switch.set_binary_switch(state=True)
+```
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s")
-
-user = "username"
-password = "password"
-
-mydevolo = Mydevolo()
-mydevolo.user = user
-mydevolo.password = password
-
-gateway_id = mydevolo.gateway_ids[0]
-
-devices = HomeControl(gateway_id=gateway_id)
-
-metering_plug = devices.devices.get(devices.device_names.get("Light")).get_property("binary_switch")[0]
-metering_plug.set_binary_switch(state=False)
+## Get power consumption
+Let's assume once again you want to switch the same metering plug as in the last chapter. This time you need to find the property "consumption". Since the devolo Metering Plugs only have one measuring system, you can directly access the first list object. It will show you the current power consumption including its unit, the total consumption including its unit and the date, this collection was started.
+```python
+metering_plug = homecontrol.devices.get(devices.device_names.get("Light"))
+consumption = metering_plug.get_property("consumption")[0]
+print(consumption.current)
+print(consumption.current_unit)
+print(consumption.total)
+print(consumption.total_unit)
+print(consumption.total_since)
 ```
