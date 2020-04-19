@@ -1,4 +1,4 @@
-The following snippets assume, that you already created a working instance of HomeControl and an instance of Mydevolo. Please see the page about connecting to the backend for further information.
+The following snippets assume, that you already created a working instance of HomeControl and an instance of Mydevolo. Please see the page about [[connecting to the backend]] for further information.
 
 ## Get state of a metering plug
 First you need to find the device UID of the metering plug you want to switch - in this snippet called "Light". Then you need to find the property "binary_switch". Since the devolo Metering Plugs only have one switch, you can directly access the first list object and access the state.
