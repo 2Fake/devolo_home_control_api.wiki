@@ -33,7 +33,7 @@ The devolo FM Switches have two additional binary sensors. To get their states, 
 ```python
 switch_fm = homecontrol.devices.get(homecontrol.device_names.get("Relay"))
 binary_sensors = metering_plug.get_property("binary_sensors")
-for sensors in binary_sensors:
+for sensor in binary_sensors:
     if sensor.sensor_type == "input_i2":
         print(sensor.state)
     if sensor.sensor_type == "input_i3":
@@ -45,7 +45,7 @@ The devolo FM Switches have a protection against overloading. This state is also
 ```python
 switch_fm = homecontrol.devices.get(homecontrol.device_names.get("Relay"))
 binary_sensors = metering_plug.get_property("binary_sensors")
-for sensors in binary_sensors:
+for sensor in binary_sensors:
     if sensor.sensor_type == "alarm":
         print(sensor.state)
 ```
