@@ -3,6 +3,8 @@ The devolo_home_control_api has the primary goal to implement devolo Home Contro
 ## General workflows
 [[Connecting to the backend]]
 
+[[Getting general device information]]
+
 ## Devices
 
 [[devolo Metering Plug]]
