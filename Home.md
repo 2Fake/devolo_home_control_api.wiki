@@ -6,3 +6,4 @@ The devolo_home_control_api has the primary goal to implement devolo Home Contro
 ## Devices
 
 [[devolo Metering Plug]]
+[[devolo Switch FM]]
