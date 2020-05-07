@@ -13,7 +13,7 @@ Let's assume you want to switch the same switch as in the last chapter. So findi
 ```python
 switch_fm = homecontrol.devices.get(homecontrol.device_names.get("Relay"))
 binary_switch = metering_plug.get_property("binary_switch")[0]
-binary_switch.set_binary_switch(state=True)
+binary_switch.set(state=True)
 ```
 
 ## Get power consumption
