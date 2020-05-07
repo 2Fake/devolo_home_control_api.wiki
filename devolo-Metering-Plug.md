@@ -13,7 +13,7 @@ Let's assume you want to switch the same metering plug as in the last chapter. S
 ```python
 metering_plug = homecontrol.devices.get(homecontrol.device_names.get("Light"))
 binary_switch = metering_plug.get_property("binary_switch")[0]
-binary_switch.set_binary_switch(state=True)
+binary_switch.set(state=True)
 ```
 
 ## Get power consumption
