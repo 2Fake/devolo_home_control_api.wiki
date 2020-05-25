@@ -10,6 +10,8 @@ In this section we concentrate on the devolo devices as the devices used most wi
 
 [[devolo Metering Plug]]
 
+[[devolo Motion Sensor]]
+
 [[devolo Smoke Detector]]
 
 [[devolo Switch FM]]
