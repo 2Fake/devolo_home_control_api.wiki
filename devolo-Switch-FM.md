@@ -17,7 +17,7 @@ binary_switch.set(state=True)
 ```
 
 ## Get power consumption
-Let's assume once again you want to query the same switch as in the last chapter. This time you need to find the property "consumption". Since the devolo FM Switches only have one measuring system, you can directly access the first list object. It will show you the current power consumption including its unit, the total consumption including its unit and the date, this collection was started.
+Let's assume once again you want to query the same switch as in the last chapter. This time you need to find the property "consumption". Since the devolo FM Switches only have one measuring system, you can directly access the first list object. It will show you the current power consumption including its unit, the total consumption including its unit and the date, this collection was started. This date is of type datetime.
 ```python
 switch_fm = homecontrol.devices.get(homecontrol.device_names.get("Relay"))
 consumption = metering_plug.get_property("consumption")[0]
