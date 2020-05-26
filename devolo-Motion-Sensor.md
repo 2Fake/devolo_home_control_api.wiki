@@ -1,7 +1,7 @@
 The following snippets assume, that you already created a working instance of HomeControl and an instance of Mydevolo. Please see the page about [[connecting to the backend]] for further information.
 
 ## Get state of a motion sensor
-First you need to find the device UID of the motion sensor you want to query - in this snippet called "Backyard". Then you need to find the property "binary_sensor". Since the devolo Motion Sensors only have one sensor, you can directly access the first list object and access the state. There is also an attribute showing the date of the last change of the state.
+First you need to find the device UID of the motion sensor you want to query - in this snippet called "Backyard". Then you need to find the property "binary_sensor". Since the devolo Motion Sensors only have one sensor, you can directly access the first list object and access the state. There is also an attribute showing the date of the last change of the state. This date is of type datetime.
 ```python
 motion_sensor = homecontrol.devices.get(homecontrol.device_names.get("Backyard"))
 binary_sensor = motion_sensor.get_property("binary_sensor")[0]
