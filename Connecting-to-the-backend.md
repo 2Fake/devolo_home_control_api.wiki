@@ -12,7 +12,7 @@ mydevolo.password = password
 
 gateway_id = mydevolo.get_gateway_ids()[0]
 
-homecontrol = HomeControl(gateway_id=gateway_id)
+homecontrol = HomeControl(gateway_id=gateway_id, mydevolo_instance=mydevolo)
 ```
 Of course you do not need to limit your calls to the first gateway but can create a HomeControl instance for every gateway found.
 
@@ -37,6 +37,6 @@ mydevolo.password = password
 
 gateway_id = mydevolo.get_gateway_ids()[0]
 
-with HomeControl(gateway_id=gateway_id) as homecontrol:
+with HomeControl(gateway_id=gateway_id, mydevolo_instance=mydevolo) as homecontrol:
     # do what needs to be done
 ```
